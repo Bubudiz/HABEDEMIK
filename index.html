@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>HBD MICHAEL</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+</head>
+<body>
+  <!-- Age gate -->
+  <div id="ageGate" class="age-gate" role="dialog" aria-modal="true">
+    <div class="age-gate-backdrop"></div>
+    <div class="age-gate-content">
+      <div class="age-logo">18+</div>
+      <p class="age-question">Are you 18 years old or older?</p>
+      <div class="age-actions">
+        <button id="ageYes" class="btn primary">Yes</button>
+        <button id="ageNo" class="btn">No</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="camera-body">
+    <div class="camera-top">
+      <div class="camera-top-info">
+        <span id="camDate">01/01/2024</span>
+        <span id="camTime">00:00:00</span>
+      </div>
+      <div class="shutter-button-container">
+        <div class="shutter-button" id="shutterBtn"></div>
+      </div>
+      <div class="dial"></div>
+    </div>
+    
+    <div class="camera-front">
+      <div class="viewfinder-container">
+        <div class="viewfinder-screen">
+          <div id="photoDisplay" class="photo-display">
+            <!-- Photos will be injected here -->
+            <div class="intro-screen">
+              <h1>SELAMAT ULANG TAHUN!</h1>
+              <p>Tekan tombol untuk melihat kenangan...</p>
+            </div>
+          </div>
+          
+          <!-- Viewfinder overlay -->
+          <div class="viewfinder-overlay">
+            <div class="vf-top-bar">
+              <span class="battery" id="batteryLevel">🔋 --%</span>
+              <span class="mode">M</span>
+              <span class="iso">ISO 400</span>
+            </div>
+            <div class="vf-grid"></div>
+            <div class="vf-crosshair"></div>
+            <div class="vf-bottom-bar">
+              <span class="aperture">f/2.8</span>
+              <span class="shutter-speed">1/125</span>
+              <span class="exposure">+0.3</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="camera-controls">
+        <div class="control-group">
+          <button id="prevBtn" class="cam-btn prev" aria-label="Previous">
+            <span class="btn-icon">◀</span>
+            <span class="btn-label">PREV</span>
+          </button>
+          <button id="nextBtn" class="cam-btn next" aria-label="Next">
+            <span class="btn-icon">▶</span>
+            <span class="btn-label">NEXT</span>
+          </button>
+        </div>
+        <div class="dpad">
+          <button id="menuBtn" class="dpad-center">MENU</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section class="greetings-section">
+    <div class="greetings-container">
+      <h2 class="section-title">Ucapan Spesial</h2>
+      <div class="message-card">
+        <p>"Happy 18th birthday, Michael! 🥳📸
+
+Nggak kerasa ya, sekarang lu udah 18. Semoga di umur baru ini lu makin yakin sama jalan yang lu pilih, terutama buat fotografi yang jelas lu suka banget. Semoga hobi itu bisa terus berkembang dan ngebawa lu ke banyak pengalaman keren.
+
+Soal pasangan… semoga lu nggak perlu terlalu sering galau lagi... Orang yang tepat bakal datang di waktu yang tepat (Anjay kata kata hari ini), jadi nggak usah buru-buru. Fokus aja dulu sama diri lu, mimpi lu, dan hal-hal yang bikin lu bahagia.
+
+Ich wünsche dir nur das Beste, semoga lu bisa ngejar semua cita-cita lu dengan cara yang baik, tetap jadi orang yang tulus, dan nggak gampang nyerah. Jangan takut buat ambil kesempatan dan nikmatin setiap momen yang datang.
+
+Alles Gute zum Geburtstag! Semoga tahun ini penuh tawa, kebahagiaan, dan kenangan indah yang pastinya layak buat lu abadikan 📷✨"</p>
+        <span class="message-author">- From Bubud</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Menu Popup -->
+  <div id="menuPopup" class="menu-popup" aria-hidden="true">
+    <div class="menu-content">
+      <h3>Music Settings</h3>
+      <div class="music-info">
+        <span id="trackName">No track playing</span>
+      </div>
+      <div class="menu-actions">
+        <button id="musicPrev" class="menu-btn">⏮</button>
+        <button id="musicPlay" class="menu-btn">▶</button>
+        <button id="musicStop" class="menu-btn">⏹</button>
+        <button id="musicNext" class="menu-btn">⏭</button>
+      </div>
+      <button id="closeMenu" class="btn primary">Close</button>
+    </div>
+  </div>
+
+  <audio id="bgMusic"></audio>
+  <audio id="shutterSound" src="audio/kakaist-camera-shutter-314056.mp3" preload="auto"></audio>
+
+  <div id="shutterEffect" class="shutter-effect"></div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
